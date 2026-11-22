@@ -32,7 +32,7 @@ alias opcrs='opencode service restart && sudo tailscale serve --https=443 off &&
 alias opcst='opencode service status && tailscale serve status'
 alias opct='opencode'
 
-# dsh web service (manual systemd unit dsh-web.service, port 3080)
+# dsh web service
 alias dshw='systemctl --user start dsh-web.service'
 alias dshws='systemctl --user stop dsh-web.service'
 alias dshwrs='systemctl --user restart dsh-web.service'

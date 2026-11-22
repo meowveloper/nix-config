@@ -30,7 +30,6 @@
         #others
         btop
         git-lfs
-        chromium
         ffmpeg
         cacert
 

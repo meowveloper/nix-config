@@ -14,7 +14,6 @@
 
     home.sessionVariables = {
         MCPORTER_CONFIG = "~/.config/mcporter/mcporter.json";
-        DSH_PORT="3080";
     };
 
     home.sessionPath = [ "$HOME/.local/bin" ];
@@ -47,7 +46,7 @@
 
         Service = {
             Type = "simple";
-            ExecStart = "${pkgs.zsh}/bin/zsh -ic 'exec dsh web --no-open --port $DSH_PORT'";
+            ExecStart = "${pkgs.zsh}/bin/zsh -ic 'exec dsh web --no-open'";
             WorkingDirectory = "%h";
             Restart = "no";
         };
