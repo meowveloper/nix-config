@@ -45,7 +45,6 @@
         proton-vpn
         openssl
         git-remote-gcrypt
-        libreoffice
 
         # side hobby
         blender

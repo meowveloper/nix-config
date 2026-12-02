@@ -40,7 +40,6 @@
       url = "github:aster-void/bunnix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
   };
 
   outputs = { nixpkgs, home-manager, nix-flatpak, bunnix, ... }@inputs:
