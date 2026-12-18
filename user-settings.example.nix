@@ -10,7 +10,5 @@
     # it is imported in `flake.nix` and passed to every module as `userSettings`.
 
     username1 = "<username>";      # Change this to your real primary user
-    username2 = "<username>";      # Change this to your secondary user
     dotfiles_path = "<path>";      # Absolute path to the dot-files dir inside this nix-config
-    shared_path = "<path>";        # Absolute path to a shared dir between the two users
 }

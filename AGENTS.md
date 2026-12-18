@@ -7,7 +7,7 @@
 
 ## 🏗 Architecture
 - **Entrypoints**: `flake.nix` (root), `configuration.nix` (system), `home.nix` (user).
-- **Settings**: `user-settings.nix` is the source of truth for `username1`, `username2`, and `dotfiles_path`. It is injected into all modules as `userSettings`.
+- **Settings**: `user-settings.nix` is the source of truth for `username1` and `dotfiles_path`. It is injected into all modules as `userSettings`.
 - **Modularity**:
   - System modules: `modules/system/*.nix`
   - Home-manager modules: `modules/home/` (entry at `modules/home/default.nix`)
