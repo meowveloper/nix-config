@@ -3,7 +3,6 @@
     home.packages = [
         # numtides input
         inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2
-        inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.dsh
         inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.mcporter
 
         pkgs.uv
