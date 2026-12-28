@@ -55,7 +55,12 @@
         { nixpkgs.hostPlatform = system; }
 
         # Use bunnix to always get the latest bun release
-        { nixpkgs.overlays = [ (_final: prev: { bun = inputs.bunnix.packages.${prev.stdenv.hostPlatform.system}.latest; }) ]; }
+        # proton-vpn 4.22.0 in nixpkgs 08188e7 fails pythonMetadataCheckPhase (project metadata name is proton-vpn-gtk-app);
+        # upstream fix adds dontCheckPythonMetadata = true (nixpkgs commit b1ab9bf) — drop when nixpkgs-unstable includes it.
+        { nixpkgs.overlays = [ (_final: prev: {
+          bun = inputs.bunnix.packages.${prev.stdenv.hostPlatform.system}.latest;
+          proton-vpn = prev.proton-vpn.overrideAttrs { dontCheckPythonMetadata = true; };
+        }) ]; }
 
         ./configuration.nix
 

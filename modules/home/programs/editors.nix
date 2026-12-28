@@ -4,7 +4,6 @@
         nixd
         rust-analyzer
         typescript-language-server
-        vue-language-server
         zls
         cargo
         gedit

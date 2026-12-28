@@ -53,6 +53,14 @@ rustPlatform.buildRustPackage {
     export XDG_RUNTIME_DIR="$TMP"
   '';
 
+  # wl-clipboard-rs 0.8.1 (git fork pinned in Cargo.lock) fails type inference on Rust 1.100
+  # (rust-lang/rust#148922): collect() infers '!' as the Ok type. Annotate it explicitly.
+  postPatch = ''
+    substituteInPlace "$cargoDepsCopy"/source-git-*/wl-clipboard-rs-*/src/copy.rs \
+      --replace-fail 'let result: Result<_, _> = results.into_iter().collect();' \
+                     'let result: Result<(), Error> = results.into_iter().collect();'
+  '';
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
