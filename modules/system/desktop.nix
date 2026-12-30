@@ -1,15 +1,36 @@
 { config, pkgs, lib, machineSettings, ... }: lib.mkMerge [
     {
-        # COSMIC desktop. Login is handled by cosmic-greeter (greetd-based,
-        # Wayland); COSMIC itself is configured in the GUI, not in Nix.
-        services.desktopManager.cosmic.enable = true;
-        services.displayManager.cosmic-greeter.enable = true;
+        # Umbriel compositor + Noctalia shell + Noctalia greeter (greetd-based,
+        # Wayland). Noctalia is started by Umbriel's autostart (see
+        # dot-files/meow/.config/umbriel/config.toml), not a systemd user service.
+        programs.umbriel.enable = true;
+        programs.noctalia = {
+            enable = true;
+            recommendedServices.enable = true;
+        };
+        services.displayManager.noctalia-greeter = {
+            enable = true;
+            settings = {
+                keyboard = { layout = "us"; };
+                cursor = { theme = "Adwaita"; size = 24; };
+            };
+        };
 
-        # Clipboard-history applet (community package, not in nixpkgs or on
-        # Flathub). Needs COSMIC_DATA_CONTROL_ENABLED=1; see variables.nix.
-        environment.systemPackages = [
-            (pkgs.callPackage ../../pkgs/cosmic-ext-applet-clipboard-manager.nix { })
-        ];
+        # The Umbriel module imports wayland-session with XWayland disabled, so
+        # XWayland is enabled explicitly here.
+        programs.xwayland.enable = true;
+
+        # GVfs is required by Luciole for Trash and remote mounts.
+        services.gvfs.enable = true;
+
+        # Keyring. The gnome-keyring module only wires the `login` PAM service,
+        # so greetd needs its own PAM line to unlock the keyring at login.
+        services.gnome.gnome-keyring.enable = true;
+        security.pam.services.greetd.enableGnomeKeyring = true;
+
+        # Luciole file manager: package plus the FileChooser portal backend.
+        environment.systemPackages = [ pkgs.luciole ];
+        xdg.portal.extraPortals = [ pkgs.luciole ];
     }
 
     # GPU block must stay: NVIDIA/PRIME (Intel iGPU + MX350) is independent of

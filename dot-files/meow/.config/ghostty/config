@@ -36,3 +36,4 @@ keybind = ctrl+s>h=goto_split:left
 keybind = ctrl+s>j=goto_split:bottom
 keybind = ctrl+s>k=goto_split:top
 keybind = ctrl+s>l=goto_split:right
+theme = noctalia

@@ -1,0 +1,155 @@
+# Umbriel compositor configuration (Noctalia ecosystem).
+# Validate with: umbriel config validate
+
+# ── General ───────────────────────────────────────────────────────────────────
+[general]
+autostart = ["noctalia"]
+mod_key = "Super"
+
+# ── Input ─────────────────────────────────────────────────────────────────────
+[input.keyboard]
+layout = "us"
+
+[input.cursor]
+size = 24
+theme = "Adwaita"
+
+# ── Appearance ────────────────────────────────────────────────────────────────
+[appearance]
+border_width = 2
+corner_radius = 12
+
+[appearance.blur]
+enabled = true
+radius = 7
+noise = 0.10
+optimized = true
+
+[appearance.shadow]
+enabled = false
+
+# ── Animation ─────────────────────────────────────────────────────────────────
+[animation]
+enabled = true
+duration_ms = 400
+
+# Noctalia animates its own surfaces; compositor layer animation causes glitches.
+[animation.layers]
+enabled = false
+
+# ── Layout ────────────────────────────────────────────────────────────────────
+[layout]
+mode = "scrolling"
+gap = 8
+
+[layout.scrolling]
+# New columns open at 90% of the viewport; a lone column is centered and the
+# focused column recenters when columns have to overlap (on overflow).
+default_extent_fraction = 0.9
+center_focused = "on_overflow"
+
+# ── overview ────────────────────────────────────────────────────────────────────
+[overview.spread]
+all_workspaces = true
+all_outputs = true
+workspace_strip = true
+
+# ── Window rules ──────────────────────────────────────────────────────────────
+# Blur all windows over the cached wallpaper blur.
+[[window_rule]]
+blur = true
+blur_optimized = true
+
+# Zed: translucent window.
+[[window_rule]]
+match.app_id = '^dev\.zed\.Zed$'
+opacity = 0.8
+
+# Ghostty: no blur.
+[[window_rule]]
+match.app_id = ['^com\.mitchellh\.ghostty$', '^ghostty$']
+blur = false
+
+# Noctalia settings window: floating at 90% of the screen, centered.
+[[window_rule]]
+match.app_id = '^dev\.noctalia\.Noctalia$'
+default_floating = true
+default_floating_size = { width = 0.9, height = 0.9 }
+
+# ── Layer rules ───────────────────────────────────────────────────────────────
+# Blur Noctalia bar, dock, panels, OSD and desktop widgets. Notifications and
+# toasts are deliberately omitted (blur disabled for them).
+[[layer_rule]]
+match.namespace = '^noctalia-(bar-[^"]+|dock|panel|attached-panel|osd|desktop-widget-[^"]*)$'
+blur = true
+blur_ignore_alpha = 0.6
+blur_optimized = false
+
+# ── Keybinds ──────────────────────────────────────────────────────────────────
+# Defining [keybinds] replaces Umbriel's built-in bind set.
+[keybinds]
+
+# Session and apps
+"Mod+R" = "config-reload"
+"Mod+Tab" = { action = "overview-toggle spread", repeat = false }
+"Mod+Return" = { action = "spawn ghostty", repeat = false }
+"Mod+E" = { action = "spawn neovide", repeat = false }
+"Mod+Shift+M" = "spawn ghostty -e rmpc"
+"Mod+Shift+E" = { action = "session-quit", repeat = false }
+
+# Noctalia panels and controls
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+V" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+Shift+Escape" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Escape" = "spawn noctalia msg panel-toggle session"
+"Mod+Q" = "spawn noctalia msg panel-toggle wallpaper"
+"Mod+M" = { action = "spawn noctalia msg power-cycle", repeat = false }
+
+# Scratchpad (implicit "default" scratchpad)
+"Mod+P" = "scratchpad-toggle"
+"Mod+Shift+Tab" = "scratchpad-toggle"
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+
+# Window management
+"Mod+Shift+P" = { action = "window-minimize", repeat = false }
+"Mod+Ctrl+P" = { action = "window-restore-minimized", repeat = false }
+"Mod+W" = { action = "window-close", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+F" = { action = "window-toggle-floating", repeat = false }
+
+# Focus and movement
+"Mod+H" = "window-focus-left"
+"Mod+L" = "window-focus-right"
+"Mod+Up" = "window-focus-left"
+"Mod+Down" = "window-focus-right"
+"Mod+Shift+H" = "window-swap-left"
+"Mod+Shift+L" = "window-swap-right"
+"Mod+Shift+K" = "window-move-to-workspace-previous"
+"Mod+Shift+J" = "window-move-to-workspace-next"
+
+# Workspaces and layout
+"Mod+K" = "workspace-previous"
+"Mod+J" = "workspace-next"
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+Shift+R" = "workspace-set-layout toggle"
+"Mod+S" = "workspace-set-layout scrolling"
+
+# Volume (6% steps) and brightness (5% steps) through Noctalia IPC
+"Mod+Ctrl+1" = "spawn noctalia msg volume-down 6"
+"Mod+Ctrl+2" = "spawn noctalia msg volume-up 6"
+"Mod+Shift+Up" = "spawn noctalia msg volume-up 6"
+"Mod+Shift+Down" = "spawn noctalia msg volume-down 6"
+"Mod+Ctrl+3" = "spawn noctalia msg brightness-down 5%"
+"Mod+Ctrl+4" = "spawn noctalia msg brightness-up 5%"
+"Mod+Ctrl+Up" = "spawn noctalia msg brightness-up 5%"
+"Mod+Ctrl+Down" = "spawn noctalia msg brightness-down 5%"
+
+# Screenshots (via Noctalia IPC; umbriel 1.1.0 has no native screenshot actions)
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+
+[include.optional]
+files = ["noctalia.toml"]

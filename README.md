@@ -1,6 +1,6 @@
 # ❄️ NixOS Configuration
-- COSMIC (Wayland)
-- cosmic-greeter (greetd)
+- Umbriel (Wayland) compositor, Noctalia shell
+- noctalia-greeter (greetd)
 - Ghostty
 - Neovim
 

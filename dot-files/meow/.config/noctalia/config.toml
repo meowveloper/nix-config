@@ -1,0 +1,112 @@
+# Noctalia v5 shell configuration.
+# Validate with: noctalia config validate
+# GUI-managed overrides live in ~/.local/state/noctalia/settings.toml.
+
+# ── Shell ─────────────────────────────────────────────────────────────────────
+[shell]
+polkit_agent = true
+settings_show_advanced = true
+
+[shell.panel]
+control_center_placement = "floating"
+control_center_position = "center"
+session_placement = "floating"
+session_position = "center"
+wallpaper_placement = "floating"
+wallpaper_position = "center"
+transparency_mode = "soft"
+
+# ── Night light ───────────────────────────────────────────────────────────────
+[nightlight]
+enabled = true
+force = true
+
+[location]
+address = "Bangkok, Thailand"
+
+# ── Theme ─────────────────────────────────────────────────────────────────────
+[theme]
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = ["ghostty", "gtk3", "gtk4", "umbriel"]
+enable_community_templates = true
+community_ids = ["zen-browser", "zed", "yazi"]
+
+# ── Wallpaper ─────────────────────────────────────────────────────────────────
+[wallpaper]
+fill_mode = "stretch"
+transition_on_startup = true
+
+[wallpaper.automation]
+enabled = false
+
+# ── Bar ───────────────────────────────────────────────────────────────────────
+[bar.main]
+position = "top"
+capsule = true
+capsule_thickness = 0.64
+background_opacity = 0.11
+shadow = false
+margin_ends = 114
+margin_edge = 6
+widget_spacing = 12
+start = ["workspaces", "clock"]
+center = ["group:g3", "group:g2", "group:g4"]
+end = ["screenshot", "control-center", "session"]
+
+[[bar.main.capsule_group]]
+id = "g2"
+members = ["network", "bluetooth", "volume", "brightness"]
+fill = "surface_container"
+opacity = 0.5
+padding = 11.0
+
+[[bar.main.capsule_group]]
+id = "g3"
+members = ["tray", "notifications", "clipboard"]
+fill = "surface_container"
+opacity = 0.5
+padding = 6.0
+
+[[bar.main.capsule_group]]
+id = "g4"
+members = ["ram", "cpu", "battery", "power_profile"]
+fill = "surface_container"
+opacity = 0.5
+padding = 6.0
+
+# ── Widgets ───────────────────────────────────────────────────────────────────
+[widget.ram]
+type = "sysmon"
+stat = "ram_pct"
+
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+
+[widget.battery]
+type = "battery"
+display_mode = "graphic"
+
+[widget.workspaces]
+hide_when_empty = true
+
+# ── Dock ──────────────────────────────────────────────────────────────────────
+[dock]
+enabled = true
+active_monitor_only = true
+icon_size = 38
+inactive_opacity = 0.6
+main_axis_padding = 4
+cross_axis_padding = 0
+background_opacity = 0.13
+shadow = false
+pinned = ["app.zen_browser.zen", "com.mitchellh.ghostty"]
+
+# ── Lock screen ───────────────────────────────────────────────────────────────
+[lockscreen]
+blur_intensity = 0.31
